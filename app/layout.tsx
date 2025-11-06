@@ -12,7 +12,7 @@ import { GeistMono } from "geist/font/mono"
 export const metadata: Metadata = {
   title: "StudiPlan.ai - Rencanakan Belajarmu dengan AI",
   description: "Aplikasi perencanaan studi berbasis AI untuk mahasiswa dan profesional",
-  generator: "v0.app",
+  generator: "raffi",
 }
 
 export default function RootLayout({
