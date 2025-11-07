@@ -65,20 +65,21 @@ export default function Home() {
           className="relative z-10 font-extrabold mb-4 sm:mb-6 leading-tight text-white text-4xl sm:text-5xl md:text-6xl"
           variants={heroItemVariants}
         >
-          Unlock Your<br className="sm:hidden" /> Potential<br className="sm:hidden" /> with AI.
+          Smarter Study Planning,
+          <br className="hidden sm:block" /> Simplified.
         </motion.h1>
 
         <motion.p
           className="relative z-10 text-base sm:text-lg md:text-xl text-gray-300 mb-6 sm:mb-8 sm:max-w-2xl leading-relaxed"
           variants={heroItemVariants}
         >
-          Maximize your learning. <strong>StudiPlan.ai</strong> custom-builds
-          dynamic, efficient roadmaps for any subject. Perfect for ambitious
-          students and professionals.
+          Stop guessing. <strong>StudiPlan.ai</strong> helps you build dynamic,
+          efficient roadmaps for any subject. Add multiple subjects, edit your
+          plan, and export to PDF.
         </motion.p>
 
         <motion.div variants={heroItemVariants} className="relative z-10">
-          <Link href="/chatbot">
+          <Link href="/study-plan">
             <Button
               size="lg"
               className="
@@ -104,33 +105,37 @@ export default function Home() {
       >
         <div className="max-w-7xl mx-auto">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8 sm:mb-12">
-            Features That Set You Up for Success
+            A Plan That Adapts to You
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[{
-              title: "Intelligent Roadmaps",
-              desc: "No more chaos. Our AI analyzes your learning goals and instantly generates a clear, step-by-step curriculum, breaking down complex topics into manageable lessons.",
-              icon: (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              ),
-            },{
-              title: "Adaptive Scheduling",
-              desc: "Whether you have three days for a crunch session or six months for a deep dive, our system allocates your time efficiently, creating a realistic and achievable study schedule.",
-              icon: (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              ),
-            },{
-              title: "Dynamic Personalization",
-              desc: "This isn't a one-size-fits-all plan. Our AI tailors every module to your specific background—whether you're a student building foundational knowledge or a professional mastering new skills.",
-              icon: (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z"/>
-              ),
-            }].map((item, index) => (
+            {[
+              {
+                title: "Dynamic Plan Generator",
+                desc: "Select a subject, duration, and user type. Our smart generator builds a detailed, day-by-day schedule with real-time dates and direct links to course materials.",
+                icon: (
+                  <path d="M8 2v4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2V2Z M12 4h4v4h-4V4Z m4 10H8v-2h8v2Z m0 4H8v-2h8v2Z M8 10h2v2H8v-2Z" />
+                ),
+              },
+              {
+                title: "Multi-Subject Plans",
+                desc: "Don't just learn one thing. Add a 1-week Python plan, then add a 1-week Java plan. The app will chain them into one master schedule (e.g., Week 1: Python, Week 2: Java).",
+                icon: (
+                  <path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v1a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-5v-1a1 1 0 0 0-1-1h-3a1 1 0 0 0-1 1v1Z m-1 2h3v14h-3V5Z m-3-2v14h3V3H6Z m11 2v14h-3V5h3Z" />
+                ),
+              },
+              {
+                title: "Edit & Export",
+                desc: "Your plan isn't set in stone. Click the edit icon (✏️) to modify any session, or click 'Reset' to start over. When ready, export your entire plan to a clean PDF.",
+                icon: (
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                ),
+              },
+            ].map((item, index) => (
               <Card key={index} className="border-border/40 bg-card/50 hover:shadow-lg transition-all duration-300">
                 <CardHeader>
                   <div className="w-12 h-12 rounded-lg bg-purple-600/20 flex items-center justify-center mb-4">
-                    <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                       {item.icon}
                     </svg>
                   </div>
@@ -151,7 +156,7 @@ export default function Home() {
         variants={scrollSectionVariants}
       >
         <div className="max-w-7xl mx-auto text-center">
-          <p className="text-sm font-medium tracking-widest uppercase text-gray-500 mb-12">
+          <p className="text-sm font-medium tracking-widest text-gray-500 mb-12">
             POWERED BY MODERN TECHNOLOGY & BLACKBOX.AI
           </p>
 
@@ -163,7 +168,6 @@ export default function Home() {
                 className="h-6 sm:h-8 object-contain filter grayscale brightness-150"
               />
             </div>
-
           </div>
         </div>
       </motion.section>

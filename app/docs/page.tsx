@@ -23,27 +23,31 @@ const sectionVariants: Variants = {
   },
 }
 
+const sections = [
+  { id: "introduction", title: "Introduction" },
+  { id: "philosophy", title: "Project Philosophy (The Name)" },
+  { id: "features", title: "Key Features" },
+  { id: "how-to-use", title: "How to Use (User Guide)" },
+  { id: "tech-stack", title: "Tech Stack" },
+  { id: "implementation", title: "Use of Blackbox.ai" },
+  { id: "future-plans", title: "Future Development" },
+]
+
 export default function DocsPage() {
   const [activeSection, setActiveSection] = useState("introduction")
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = [
-        "introduction",
-        "features",
-        "tech-stack",
-        "implementation",
-        "future-plans",
-      ]
       const scrollPosition = window.scrollY + 100
-
+      let currentSection = sections[0].id
       for (const section of sections) {
-        const element = document.getElementById(section)
+        const element = document.getElementById(section.id)
         if (element && element.offsetTop <= scrollPosition) {
-          setActiveSection(section)
+          currentSection = section.id
         }
       }
+      setActiveSection(currentSection)
     }
 
     window.addEventListener("scroll", handleScroll)
@@ -53,7 +57,6 @@ export default function DocsPage() {
   const scrollToSection = (sectionId: string) => {
     setMobileMenuOpen(false)
     setActiveSection(sectionId)
-
     const element = document.getElementById(sectionId)
     if (element) {
       element.scrollIntoView({ behavior: "smooth" })
@@ -62,68 +65,22 @@ export default function DocsPage() {
 
   const navContent = (
     <>
-      <h3 className="font-semibold text-sm text-foreground mb-4">Dokumentasi</h3>
+      <h3 className="font-semibold text-sm text-foreground mb-4">Documentation</h3>
       <ul className="space-y-2 text-sm">
-        <li>
-          <button
-            onClick={() => scrollToSection("introduction")}
-            className={`w-full text-left px-3 py-2 rounded-lg transition ${
-              activeSection === "introduction"
-                ? "bg-purple-600/20 text-purple-600 font-medium"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Pendahuluan
-          </button>
-        </li>
-        <li>
-          <button
-            onClick={() => scrollToSection("features")}
-            className={`w-full text-left px-3 py-2 rounded-lg transition ${
-              activeSection === "features"
-                ? "bg-purple-600/20 text-purple-600 font-medium"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Fitur Utama
-          </button>
-        </li>
-        <li>
-          <button
-            onClick={() => scrollToSection("tech-stack")}
-            className={`w-full text-left px-3 py-2 rounded-lg transition ${
-              activeSection === "tech-stack"
-                ? "bg-purple-600/20 text-purple-600 font-medium"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Teknologi
-          </button>
-        </li>
-        <li>
-          <button
-            onClick={() => scrollToSection("implementation")}
-            className={`w-full text-left px-3 py-2 rounded-lg transition ${
-              activeSection === "implementation"
-                ? "bg-purple-600/20 text-purple-600 font-medium"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Penggunaan Blackbox.ai
-          </button>
-        </li>
-        <li>
-          <button
-            onClick={() => scrollToSection("future-plans")}
-            className={`w-full text-left px-3 py-2 rounded-lg transition ${
-              activeSection === "future-plans"
-                ? "bg-purple-600/20 text-purple-600 font-medium"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            Rencana Pengembangan
-          </button>
-        </li>
+        {sections.map((section) => (
+          <li key={section.id}>
+            <button
+              onClick={() => scrollToSection(section.id)}
+              className={`w-full text-left px-3 py-2 rounded-lg transition ${
+                activeSection === section.id
+                  ? "bg-purple-600/20 text-purple-600 font-medium"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {section.title}
+            </button>
+          </li>
+        ))}
       </ul>
     </>
   )
@@ -136,7 +93,7 @@ export default function DocsPage() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden w-full mb-4 px-4 py-2 bg-muted border border-border/40 rounded-lg text-sm font-medium text-foreground hover:bg-muted/80 transition flex justify-between items-center"
           >
-            <span>{mobileMenuOpen ? "Tutup Menu" : "Buka Menu"}</span>
+            <span>{mobileMenuOpen ? "Close Menu" : "Open Menu"}</span>
             {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
           </button>
 
@@ -168,25 +125,25 @@ export default function DocsPage() {
             className="scroll-mt-24"
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6">
-              Pendahuluan
+              Introduction
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-4">
-              Selamat datang di dokumentasi <strong>StudiPlan.ai</strong>.
-              Aplikasi ini adalah sebuah platform perencanaan belajar cerdas yang
-              dirancang untuk membantu mahasiswa, pelajar, dan profesional
-              menyusun serta menjalankan rencana pembelajaran mereka dengan lebih
-              efektif.
+              Welcome to the <strong>StudiPlan.ai</strong> documentation.
+              This application is an intelligent study planning platform
+              designed to help students and professionals
+              organize and execute their learning plans more
+              effectively.
             </p>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Proyek ini dibuat sebagai submisi untuk{" "}
-              <strong>Hackathon Blackbox x PNJ</strong>, dengan tujuan utama
-              membangun alat bantu belajar yang praktis, modern, dan
-              sepenuhnya fungsional menggunakan teknologi web terbaru.
+              This project was created as a submission for the{" "}
+              <strong>Blackbox x PNJ Hackathon</strong>, with the primary goal of
+              building a practical, modern, and fully functional learning tool
+              using the latest web technologies.
             </p>
           </motion.section>
 
           <motion.section
-            id="features"
+            id="philosophy"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -194,50 +151,54 @@ export default function DocsPage() {
             className="scroll-mt-24"
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6">
-              Fitur Utama
+              Project Philosophy: The Name
             </h2>
             <div className="space-y-4">
               <div className="bg-muted/30 border border-border/40 rounded-lg p-4 sm:p-5">
                 <h3 className="font-semibold text-base sm:text-lg mb-2 text-purple-400">
-                  📚 Kursus Interaktif
+                  Why "StudiPlan.ai" not "StudyPlan.ai"?
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  Menyediakan materi pembelajaran terstruktur untuk 4 bahasa
-                  pemrograman (Python, Golang, Java, C++). Setiap materi
-                  disajikan dalam format long-scroll dengan navigasi sidebar
-                  dan dilengkapi kuis interaktif di akhir sesi untuk menguji
-                  pemahaman pengguna.
+                  The name "StudiPlan" is a creative blend. <strong>"Studi"</strong> is
+                  the Indonesian word for "Study". This not only gives the
+                  project a unique, memorable brand but also pays homage to its
+                  origin and developer's language. The English "StudyPlan.ai" is
+                  generic and likely already taken. "StudiPlan" is distinct.
                 </p>
               </div>
               <div className="bg-muted/30 border border-border/40 rounded-lg p-4 sm:p-5">
                 <h3 className="font-semibold text-base sm:text-lg mb-2 text-purple-400">
-                  🤖 Chatbot Perencana Belajar
+                  Why ".ai" if it doesn't use AI?
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  Fitur inti yang memungkinkan pengguna membuat rencana belajar
-                  kustom. Pengguna memilih materi, durasi, dan tipe user (misal:
-                  Mahasiswa). API lokal kemudian akan menggenerasi jadwal
-                  lengkap dengan tanggal real-time, alokasi materi per hari,
-                  rekomendasi metode belajar, dan link langsung ke materi kursus.
+                  This is a key point. The ".ai" suffix represents the
+                  <strong>vision and ambition</strong> of the project, not its
+                  current (V1) implementation.
                 </p>
-              </div>
-              <div className="bg-muted/30 border border-border/40 rounded-lg p-4 sm:p-5">
-                <h3 className="font-semibold text-base sm:text-lg mb-2 text-purple-400">
-                  🔍 Pencarian Cerdas
-                </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground">
-                  Fungsi pencarian global yang memungkinkan pengguna mencari
-                  konten di semua materi kursus. API pencarian akan memindai
-                  judul dan isi paragraf dari file konten statis dan
-                  mengembalikan hasil yang relevan, lengkap dengan snippet
-                  teks dan link langsung ke bagian materi tersebut.
-                </p>
+                <ul className="list-disc list-inside text-xs sm:text-sm text-muted-foreground mt-2 space-y-1">
+                  <li>
+                    <strong>V1 (Current):</strong> The app uses deterministic, rule-based
+                    logic (a "smart generator" in `/api/generate-plan`). It
+                    intelligently calculates dates, splits content, and
+                    provides tips based on pre-programmed rules. It's
+                    "intelligent," but not true "Artificial Intelligence."
+                  </li>
+                  <li>
+                    <strong>V2 (The Vision):</strong> The ".ai" signifies the
+                    future goal: to replace this static logic with a
+                    true <strong>Large Language Model (LLM)</strong>. The plan is to
+                    integrate an API (like the Blackbox API) to create truly
+                    dynamic, adaptive, and conversational plans based on user
+                    prompts (see "Future Development").
+                  </li>
+                </ul>
               </div>
             </div>
           </motion.section>
 
           <motion.section
-            id="tech-stack"
+            id="features"
+            // ... (Kode section 'features' tetap sama) ...
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -245,58 +206,159 @@ export default function DocsPage() {
             className="scroll-mt-24"
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6">
-              Teknologi yang Digunakan
+              Key Features
             </h2>
             <div className="space-y-4">
-              <div>
-                <h3 className="text-lg sm:text-xl font-semibold text-purple-600 mb-3">
-                  Frontend
+              <div className="bg-muted/30 border border-border/40 rounded-lg p-4 sm:p-5">
+                <h3 className="font-semibold text-base sm:text-lg mb-2 text-purple-400">
+                  📚 Interactive Courses
                 </h3>
-                <ul className="list-disc list-inside text-sm sm:text-base text-muted-foreground space-y-2 ml-2">
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  Provides structured learning materials for 4 programming
+                  languages (Python, Golang, Java, C++). Each course is
+                  presented in a long-scroll format with a sticky sidebar
+                  navigation and interactive quizzes to test comprehension.
+                </p>
+              </div>
+              <div className="bg-muted/30 border border-border/40 rounded-lg p-4 sm:p-5">
+                <h3 className="font-semibold text-base sm:text-lg mb-2 text-purple-400">
+                  🤖 Dynamic Study Planner
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  The core feature. Users select a subject, duration, and user
+                  type. A local API route then generates a complete schedule
+                  with real-time dates, daily material allocation, and
+                  recommendations.
+                </p>
+              </div>
+              <div className="bg-muted/30 border border-border/40 rounded-lg p-4 sm:p-5">
+                <h3 className="font-semibold text-base sm:text-lg mb-2 text-purple-400">
+                  ➕ Multi-Subject Aggregation
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  Users can add multiple plans sequentially. If you generate a
+                  1-week Python plan, you can then generate a 1-week Java plan,
+                  which will automatically start on "Week 2" and continue the
+                  schedule, allowing for a single, combined study plan.
+                </p>
+              </div>
+              <div className="bg-muted/30 border border-border/40 rounded-lg p-4 sm:p-5">
+                <h3 className="font-semibold text-base sm:text-lg mb-2 text-purple-400">
+                  ✏️ In-Place Editing & PDF Export
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  The generated plan is fully interactive. Users can click the
+                  "Edit" (pencil) icon on any session to open a modal and modify
+                  the title, time, methods, and tips. The final, aggregated plan
+                  can be exported as a clean PDF document for offline use.
+                </p>
+              </div>
+            </div>
+          </motion.section>
+
+          {/* --- PERUBAHAN STYLE DIMULAI DI SINI --- */}
+          <motion.section
+            id="how-to-use"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={sectionVariants}
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6">
+              How to Use (User Guide)
+            </h2>
+            <div className="space-y-4">
+              {/* 1. Style diubah ke 'bg-purple-600/10' */}
+              <div className="bg-purple-600/10 border border-purple-600/20 rounded-lg p-4 sm:p-5">
+                <h3 className="font-semibold text-base sm:text-lg mb-2 text-purple-400">
+                  Step 1: Generate Your First Plan
+                </h3>
+                <ol className="list-decimal list-inside text-xs sm:text-sm text-muted-foreground space-y-2">
+                  <li>Navigate to the <strong>Study Plan</strong> page.</li>
+                  <li>Select your desired subject (e.g., "Python").</li>
+                  <li>Choose a duration (e.g., "1 Week").</li>
+                  <li>Select your user type (e.g., "Student").</li>
+                  <li>Click the <strong>Generate</strong> button.</li>
+                  <li>Your plan will appear, broken down by week and day.</li>
+                </ol>
+              </div>
+              {/* 2. Style diubah ke 'bg-purple-600/10' */}
+              <div className="bg-purple-600/10 border border-purple-600/20 rounded-lg p-4 sm:p-5">
+                <h3 className="font-semibold text-base sm:text-lg mb-2 text-purple-400">
+                  Step 2: Add More Subjects (Optional)
+                </h3>
+                <ol className="list-decimal list-inside text-xs sm:text-sm text-muted-foreground space-y-2">
+                  <li>After your first plan is visible, stay on the same page.</li>
+                  <li>In the form, select a <strong>new</strong> subject (e.g., "Java").</li>
+                  <li>Choose a new duration (e.g., "1 Week").</li>
+                  <li>Click the button again (it now says <strong>"Add to Plan"</strong>).</li>
+                  <li>The new plan (e.g., "Week 2 - Java") will be automatically appended to the end of your current plan.</li>
+                </ol>
+              </div>
+              {/* 3. Style diubah ke 'bg-purple-600/10' */}
+              <div className="bg-purple-600/10 border border-purple-600/20 rounded-lg p-4 sm:p-5">
+                <h3 className="font-semibold text-base sm:text-lg mb-2 text-purple-400">
+                  Step 3: Interact With Your Plan
+                </h3>
+                {/* 4. PENJELASAN BARU DITAMBAHKAN DI SINI */}
+                <ul className="list-disc list-inside text-xs sm:text-sm text-muted-foreground space-y-2">
                   <li>
-                    <strong>Next.js 14 (App Router):</strong> Framework React
-                    modern dengan Server Components.
+                    <strong>Click any session title</strong> (e.g., "Python: 1. Introduction")
+                    to go directly to that lesson in the <strong>Courses</strong> page.
                   </li>
                   <li>
-                    <strong>TypeScript:</strong> Menjamin type safety dan
-                    skalabilitas kode.
+                    Click the <strong>pencil icon (✏️)</strong> on any session to
+                    open a pop-up and edit its details (time, methods, tips).
                   </li>
                   <li>
-                    <strong>Tailwind CSS:</strong> Framework CSS utility-first
-                    untuk styling yang cepat dan konsisten.
+                    Click the <strong>"Export PDF"</strong> button to save a
+                    clean, text-based copy of your entire plan.
                   </li>
                   <li>
-                    <strong>Shadcn/ui:</strong> Koleksi komponen UI yang
-                    aksesibel dan mudah dikustomisasi.
-                  </li>
-                  <li>
-                    <strong>Framer Motion:</strong> Library untuk animasi
-                    transisi halaman dan komponen yang mulus.
-                  </li>
-                  <li>
-                    <strong>React Syntax Highlighter:</strong> Untuk
-                    menampilkan snippet kode di materi kursus dengan highlight
-                    yang benar.
+                    Click the <strong>"Reset Plan"</strong> button at any time
+                    to clear the plan and start over.
                   </li>
                 </ul>
               </div>
+            </div>
+          </motion.section>
+          {/* --- PERUBAHAN STYLE SELESAI --- */}
+
+          <motion.section
+            id="tech-stack"
+            // ... (Kode section 'tech-stack' tetap sama) ...
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={sectionVariants}
+            className="scroll-mt-24"
+          >
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6">
+              Tech Stack
+            </h2>
+            <div className="space-y-4">
               <div>
-                <h3 className="text-lg sm:text-xl font-semibold text-purple-600 mb-3">
+                <h3 className="text-lg sm:text-xl font-semibold text-purple-400 mb-3">
+                  Frontend
+                </h3>
+                <ul className="list-disc list-inside text-sm sm:text-base text-muted-foreground space-y-2 ml-2">
+                  <li><strong>Next.js 14 (App Router):</strong> Modern React framework with Server Components.</li>
+                  <li><strong>TypeScript:</strong> Ensures type safety and code scalability.</li>
+                  <li><strong>Tailwind CSS:</strong> A utility-first CSS framework for rapid, consistent styling.</li>
+                  <li><strong>Shadcn/ui:</strong> Accessible and customizable UI components.</li>
+                  <li><strong>Framer Motion:</strong> For smooth page transitions and component animations.</li>
+                  <li><strong>React Syntax Highlighter:</strong> For clean code snippets in course materials.</li>
+                  <li><strong>jsPDF:</strong> Used to generate clean, text-based PDF exports of the study plan.</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-lg sm:text-xl font-semibold text-purple-400 mb-3">
                   Backend & Data
                 </h3>
                 <ul className="list-disc list-inside text-sm sm:text-base text-muted-foreground space-y-2 ml-2">
-                  <li>
-                    <strong>Next.js API Routes:</strong> Backend serverless
-                    untuk menangani logika Chatbot dan Pencarian.
-                  </li>
-                  <li>
-                    <strong>Konten Statis (.ts):</strong> Semua materi kursus,
-                    bank soal, dan kuis disimpan sebagai file TypeScript
-                    (`lib/content/`) yang diekspor sebagai data. Pendekatan ini
-                    menghasilkan performa build-time yang sangat cepat dan
-                    menghilangkan kebutuhan akan database eksternal untuk
-                    konten.
-                  </li>
+                  <li><strong>Next.js API Routes:</strong> Serverless backend to handle the plan generator logic.</li>
+                  <li><strong>Static Content (.ts):</strong> All course materials and quiz banks are stored as TypeScript files (`lib/content/`). This provides fast build-time performance and eliminates the need for an external database for content.</li>
                 </ul>
               </div>
             </div>
@@ -304,6 +366,7 @@ export default function DocsPage() {
 
           <motion.section
             id="implementation"
+            // ... (Kode section 'implementation' tetap sama) ...
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -311,23 +374,23 @@ export default function DocsPage() {
             className="scroll-mt-24"
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6">
-              Penggunaan Blackbox.ai
+              Use of Blackbox.ai
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-4">
-              Ekstensi VSCode <strong>Blackbox.ai</strong> digunakan secara
-              ekstensif sebagai asisten AI utama selama pengembangan proyek ini.
-              Berikut adalah cara penggunaannya:
+              The <strong>Blackbox.ai</strong> VSCode extension was used
+              extensively as the primary AI assistant during the development of
+              this project. Here’s how it was used:
             </p>
             <div className="space-y-3 sm:space-y-4">
               <div className="bg-muted/30 border border-border/40 rounded-lg p-4 sm:p-5">
                 <h3 className="font-semibold text-sm sm:text-base mb-2">
-                  1. Generasi Kode & Boilerplate
+                  1. Code Generation & Boilerplate
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  Blackbox.ai sangat membantu dalam membuat boilerplate
-                  komponen React/Next.js (misalnya, membuat komponen `QuizCard`
-                  awal), struktur layout, dan styling yang kompatibel dengan
-                  Tailwind CSS.
+                  Blackbox.ai was instrumental in creating the boilerplate for
+                  React/Next.js components (e.g., creating the initial `QuizCard`
+                  component), layout structures, and Tailwind CSS-compatible
+                  styling.
                 </p>
               </div>
               <div className="bg-muted/30 border border-border/40 rounded-lg p-4 sm:p-5">
@@ -335,21 +398,21 @@ export default function DocsPage() {
                   2. Refactoring & Debugging
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  AI digunakan untuk melakukan refactor kode. Contohnya, saat
-                  mengubah logika generator rencana belajar di API route, AI
-                  membantu memperbarui struktur data dan memastikan semua tipe
-                  data tetap sinkron. AI juga membantu mengidentifikasi error
-                  TypeScript yang kompleks.
+                  AI was used to refactor complex logic. For example, when
+                  upgrading the study plan generator to support multi-subject
+                  aggregation, AI helped update the API logic and ensure all
+                  TypeScript types remained in sync. It also helped identify
+                  complex bugs, like the `html2canvas` and `jsPDF` integration issues.
                 </p>
               </div>
               <div className="bg-muted/30 border border-border/40 rounded-lg p-4 sm:p-5">
                 <h3 className="font-semibold text-sm sm:text-base mb-2">
-                  3. Penulisan Konten
+                  3. Content Writing
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  AI membantu dalam menulis dan menyusun sebagian besar konten
-                  materi kursus dan bank soal (terutama untuk Java dan C++),
-                  mempercepat proses pengisian data secara signifikan.
+                  AI assisted in writing and structuring a large portion of the
+                  course material and quiz banks (especially for Java and C++),
+                  significantly speeding up the data-filling process.
                 </p>
               </div>
             </div>
@@ -357,6 +420,7 @@ export default function DocsPage() {
 
           <motion.section
             id="future-plans"
+            // ... (Kode section 'future-plans' tetap sama) ...
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -364,35 +428,41 @@ export default function DocsPage() {
             className="scroll-mt-24"
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6">
-              Rencana Pengembangan
+              Future Development
             </h2>
             <div className="space-y-3 sm:space-y-4">
               <div className="bg-purple-600/10 border border-purple-600/20 rounded-lg p-4 sm:p-5">
-                <h3 className="font-semibold text-sm sm:text-base text-purple-600 mb-2">
-                  Autentikasi Pengguna
+                <h3 className="font-semibold text-sm sm:text-base text-purple-400 mb-2">
+                  True AI Integration (LLM)
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  Menerapkan sistem autentikasi (menggunakan Supabase Auth atau
-                  NextAuth) agar pengguna dapat menyimpan rencana belajar mereka.
+                  **This is the highest priority.** The plan is to replace the
+                  current rule-based generator (`/api/generate-plan`) with a
+                  true LLM (like the Blackbox API). This would allow users to
+                  make natural language requests (e.g., "Give me a 3-week plan
+                  for Python and Java, but I have no experience and can only
+                  study on weekends").
                 </p>
               </div>
               <div className="bg-purple-600/10 border border-purple-600/20 rounded-lg p-4 sm:p-5">
-                <h3 className="font-semibold text-sm sm:text-base text-purple-600 mb-2">
-                  Database & Pelacakan Progres
+                <h3 className="font-semibold text-sm sm:text-base text-purple-400 mb-2">
+                  User Authentication & Database
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  Mengganti data statis dengan database asli (seperti
-                  PostgreSQL/Supabase) untuk menyimpan progres belajar pengguna,
-                  jawaban kuis, dan rencana yang telah dibuat.
+                  Implement an authentication system (using Supabase Auth or
+                  NextAuth) so users can save, load, and manage their study
+                  plans across devices. This requires moving from static data
+                  to a proper database (like Supabase/PostgreSQL).
                 </p>
               </div>
               <div className="bg-purple-600/10 border border-purple-600/20 rounded-lg p-4 sm:p-5">
-                <h3 className="font-semibold text-sm sm:text-base text-purple-600 mb-2">
-                  Integrasi AI (LLM)
+                <h3 className="font-semibold text-sm sm:text-base text-purple-400 mb-2">
+                  Progress Tracking
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  Mengintegrasikan Chatbot dengan LLM asli (seperti API Blackbox) untuk menjawab pertanyaan pengguna secara
-                  langsung berdasarkan konteks materi yang ada (RAG).
+                  Once users are authenticated, add a feature to "check off"
+                  completed study sessions and track quiz scores, providing a
+                  visual progress bar for their learning journey.
                 </p>
               </div>
             </div>

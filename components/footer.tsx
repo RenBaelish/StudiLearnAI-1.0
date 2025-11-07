@@ -20,20 +20,20 @@ export function Footer() {
               </div>
             </Link>
             <p className="text-sm text-muted-foreground mb-4 max-w-xs">
-              Aplikasi perencanaan studi berbasis AI untuk mahasiswa dan profesional.
+              An AI-powered study planner for students and professionals.
             </p>
             <div className="flex gap-4">
               <Link href="https://github.com/RenBaelish">
                 <Github className="w-5 h-5 text-muted-foreground hover:text-foreground transition" />
               </Link>
-              <Link href="www.linkedin.com/in/raffi-rabbani-widyputra-866483319">
+              <Link href="https://www.linkedin.com/in/raffi-rabbani-widyputra-866483319">
                 <Linkedin className="w-5 h-5 text-muted-foreground hover:text-foreground transition" />
               </Link>
             </div>
           </div>
 
           <div>
-            <h4 className="font-semibold text-sm text-foreground mb-3">Navigasi</h4>
+            <h4 className="font-semibold text-sm text-foreground mb-3">Navigation</h4>
             <ul className="space-y-2">
               <li>
                 <Link href="/" className="text-sm text-muted-foreground hover:text-foreground transition">
@@ -46,8 +46,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/chatbot" className="text-sm text-muted-foreground hover:text-foreground transition">
-                  Chatbot
+                <Link href="/study-plan" className="text-sm text-muted-foreground hover:text-foreground transition">
+                  Study Plan
                 </Link>
               </li>
             </ul>
@@ -75,7 +75,7 @@ export function Footer() {
             © {new Date().getFullYear()} StudiPlan.ai. All rights reserved.
           </p>
           <p className="text-sm text-muted-foreground text-center sm:text-right">
-            Dibuat untuk Hackathon Blackbox x PNJ oleh Raffi Rabbani Widyputra.
+            Made for the Blackbox x PNJ Hackathon by Raffi Rabbani Widyputra.
           </p>
         </div>
 

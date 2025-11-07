@@ -1,335 +1,337 @@
 "use client"
 
-import React, { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import { ChevronDown, ChevronUp, Bot } from "lucide-react"
-import {
-  materiList,
-  durasiOptions,
-  tipeUserOptions,
-  type StudyPlanItem,
-} from "@/lib/fake-data"
+import { Menu, X, CheckCircle, XCircle, Lightbulb, ArrowLeft } from "lucide-react"
+import { motion, Variants, AnimatePresence } from "framer-motion"
 
-export default function ChatbotPage() {
-  const [materi, setMateri] = useState(materiList[0])
-  const [durasi, setDurasi] = useState(durasiOptions[0])
-  const [tipeUser, setTipeUser] = useState(tipeUserOptions[0])
-  const [studyPlan, setStudyPlan] = useState<StudyPlanItem[] | null>(null)
-  const [loading, setLoading] = useState(false)
-  const [expandedWeek, setExpandedWeek] = useState<number | null>(1)
-  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+// 1. FIXED: Import data from cpp-course
+import courseData from "@/lib/content/cpp-course"
+// 2. FIXED: Import types from cpp-course, not python-course
+import type {
+  CourseSection,
+  QuizQuestion,
+  AssessmentData as AssessmentSection, // Use alias to match your code
+  ContentBlock,
+} from "@/lib/content/cpp-course"
 
-  const handleGenerate = async () => {
-    if (!materi.trim()) {
-      alert("Silakan pilih atau masukkan materi belajar")
-      return
-    }
-    setLoading(true)
-    setStudyPlan(null)
-    setErrorMessage(null)
-    try {
-      const response = await fetch("/api/chatbot", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ materi, durasi, tipeUser }),
-      })
-      const result = await response.json()
-      if (!response.ok || result.error) {
-        const msg =
-          result.error || "Gagal membuat rencana. Cek konsol untuk detail."
-        setErrorMessage(msg)
-        console.error("Chatbot API Response Error:", result)
-        setLoading(false)
-        return
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
+import { atomDark } from "react-syntax-highlighter/dist/esm/styles/prism"
+
+// 3. REMOVED: Duplicate type definitions (ContentBlock, AssessmentSection)
+//    They are now imported from the correct file above.
+
+const mobileMenuVariants: Variants = {
+  hidden: { opacity: 0, height: 0, y: -20 },
+  visible: {
+    opacity: 1,
+    height: "auto",
+    y: 0,
+    transition: { duration: 0.3, ease: "easeOut" },
+  },
+}
+const sectionVariants: Variants = {
+  hidden: { y: 30, opacity: 0 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
+}
+
+const { materials, assessments } = courseData
+// Cast to the imported (and aliased) type
+const allSections = [...materials, ...(assessments as AssessmentSection[])]
+
+// 4. FIXED: Renamed function to CppCoursePage
+export default function CppCoursePage() {
+  const [activeSection, setActiveSection] = useState(materials[0]?.id || "")
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 100
+      let currentSection = allSections[0].id
+      for (const section of allSections) {
+        const element = document.getElementById(section.id)
+        if (element && element.offsetTop <= scrollPosition) {
+          currentSection = section.id
+        }
       }
-      setStudyPlan(result.plan as StudyPlanItem[])
-      setExpandedWeek(1)
-    } catch (error) {
-      setErrorMessage("Terjadi kesalahan jaringan atau server.")
-      console.error("Fetch Error:", error)
+      setActiveSection(currentSection)
     }
-    setLoading(false)
+
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
+  const scrollToSection = (sectionId: string) => {
+    setMobileMenuOpen(false)
+    setActiveSection(sectionId)
+
+    const element = document.getElementById(sectionId)
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" })
+    }
   }
 
-  const groupedByWeek =
-    studyPlan?.reduce(
-      (acc, item) => {
-        const weekNum = item.minggu || 1
-        if (!acc[weekNum]) {
-          acc[weekNum] = []
-        }
-        acc[weekNum].push(item)
-        return acc
-      },
-      {} as Record<number, StudyPlanItem[]>
-    ) || {}
+  // 5. TRANSLATED: Navigation content
+  const navContent = (
+    <>
+      <h3 className="font-semibold text-sm text-foreground mb-4">
+        Learning Materials
+      </h3>
+      <ul className="space-y-2 text-sm">
+        {materials.map((item: CourseSection) => (
+          <li key={item.id}>
+            <button
+              onClick={() => scrollToSection(item.id)}
+              className={`w-full text-left px-3 py-2 rounded-lg transition ${
+                activeSection === item.id
+                  ? "bg-purple-600/20 text-purple-600 font-medium"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {item.title}
+            </button>
+          </li>
+        ))}
+      </ul>
 
-  const weekNumbers = Object.keys(groupedByWeek)
-    .map(Number)
-    .sort((a, b) => a - b)
+      <h3 className="font-semibold text-sm text-foreground mb-4 mt-6">
+        Check Your Understanding
+      </h3>
+      <ul className="space-y-2 text-sm">
+        {assessments.map((item: AssessmentSection) => (
+          <li key={item.id}>
+            <button
+              onClick={() => scrollToSection(item.id)}
+              className={`w-full text-left px-3 py-2 rounded-lg transition ${
+                activeSection === item.id
+                  ? "bg-purple-600/20 text-purple-600 font-medium"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {item.title}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 min-h-screen flex flex-col">
-      <div className="flex-1 mb-6 sm:mb-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-8">
+        <aside className="md:col-span-1">
+          <Link
+            href="/courses"
+            className="hidden md:inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition mb-5"
+          >
+            <ArrowLeft size={14} />
+            {/* 6. TRANSLATED */}
+            Back to Courses
+          </Link>
 
-        {errorMessage && (
-          <div className="bg-red-900/50 border border-red-700 p-4 rounded-lg mb-4 text-red-300 text-sm">
-            Error: {errorMessage}
-          </div>
-        )}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden w-full mb-4 px-4 py-2 bg-muted border border-border/40 rounded-lg text-sm font-medium text-foreground hover:bg-muted/80 transition flex justify-between items-center"
+          >
+            {/* 7. TRANSLATED */}
+            <span>{mobileMenuOpen ? "Close Menu" : "Table of Contents"}</span>
+            {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
+          </button>
 
-        {studyPlan ? (
-          <div className="space-y-4 sm:space-y-6">
-            <div className="bg-card border border-border/40 rounded-lg p-4 sm:p-6 shadow-md">
-              <h3 className="text-base sm:text-lg font-semibold text-purple-400 mb-2">
-                📋 Rencana Belajar: {materi}
-              </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground mb-4 sm:mb-6">
-                Durasi: <span className="font-medium">{durasi}</span> | Tipe User:{" "}
-                <span className="font-medium">{tipeUser}</span>
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <motion.nav
+                className="md:hidden space-y-2 mb-4"
+                initial="hidden"
+                animate="visible"
+                variants={mobileMenuVariants}
+              >
+                <Link
+                  href="/courses"
+                  className="flex items-center gap-2 text-sm text-muted-foreground p-3 border-b border-border/40 mb-2"
+                >
+                  <ArrowLeft size={14} />
+                  {/* 8. TRANSLATED */}
+                  Back to Courses
+                </Link>
+                {navContent}
+              </motion.nav>
+            )}
+          </AnimatePresence>
+
+          <nav className="hidden md:block sticky md:top-24 space-y-2 overflow-y-auto max-h-[calc(100vh-8rem)] pr-4">
+            {navContent}
+          </nav>
+        </aside>
+
+        <main className="md:col-span-3 space-y-16 sm:space-y-20">
+          {materials.map((item: CourseSection) => (
+            <motion.section
+              key={item.id}
+              id={item.id}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={sectionVariants}
+              className="scroll-mt-24"
+            >
+              <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+                {item.title}
+              </h2>
+              {/* 9. FIXED: Removed unnecessary type assertion */}
+              <ContentRenderer content={item.content} />
+            </motion.section>
+          ))}
+
+          {assessments.map((item: AssessmentSection) => (
+            <motion.section
+              key={item.id}
+              id={item.id}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={sectionVariants}
+              className="scroll-mt-24"
+            >
+              <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+                {item.title}
+              </h2>
+              <p className="text-muted-foreground leading-relaxed mb-8">
+                {item.description}
               </p>
-
-              <div className="space-y-2 sm:space-y-3">
-                {weekNumbers.map((week) => (
-                  <div
-                    key={week}
-                    className="border border-border/40 rounded-lg overflow-hidden"
-                  >
-                    <button
-                      onClick={() =>
-                        setExpandedWeek(expandedWeek === week ? null : week)
-                      }
-                      className="w-full bg-muted/50 hover:bg-muted px-3 sm:px-4 py-2 sm:py-3 flex items-center justify-between transition-colors"
-                    >
-                      <div className="text-left">
-                        <h4 className="text-sm sm:text-base font-semibold text-foreground">
-                          Minggu {week}
-                        </h4>
-                        <p className="text-xs text-muted-foreground mt-1">
-                          {groupedByWeek[week].length} sesi pembelajaran
-                        </p>
-                      </div>
-                      {expandedWeek === week ? (
-                        <ChevronUp className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground shrink-0" />
-                      ) : (
-                        <ChevronDown className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground shrink-0" />
-                      )}
-                    </button>
-
-                    {expandedWeek === week && (
-                      <div className="bg-background/50 border-t border-border/40 divide-y divide-border/40">
-                        {groupedByWeek[week].map((item, idx) => (
-                          <div
-                            key={idx}
-                            className="p-3 sm:p-4 hover:bg-muted/20 transition-colors"
-                          >
-                            <div className="flex items-start justify-between gap-3 sm:gap-4 mb-3">
-                              <div className="shrink-0 pt-0.5">
-                                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-purple-600/20 flex items-center justify-center">
-                                  <span className="text-xs font-semibold text-purple-400">
-                                    {item.hari.substring(0, 3)}
-                                  </span>
-                                </div>
-                              </div>
-
-                              <div className="flex-1 min-w-0">
-                                <Link
-                                  href={item.url}
-                                  className="text-xs sm:text-sm font-medium text-foreground truncate hover:text-purple-400 hover:underline transition-colors"
-                                  target="_blank"
-                                >
-                                  {item.judul}
-                                </Link>
-                                <p className="text-xs text-muted-foreground">
-                                  {item.waktu}
-                                </p>
-                              </div>
-
-                              <div className="text-xs font-medium text-right text-foreground/70 whitespace-nowrap">
-                                {item.hari}, {item.tanggal}
-                              </div>
-                            </div>
-
-                            <div className="ml-10 sm:ml-12 space-y-2 sm:space-y-3">
-                              <div>
-                                <p className="text-xs sm:text-sm font-semibold text-purple-400">
-                                  Materi Inti:
-                                </p>
-                                <p className="text-xs sm:text-sm text-foreground">
-                                  {item.materi}
-                                </p>
-                                <p className="text-xs text-muted-foreground mt-1">
-                                  {item.keterangan}
-                                </p>
-                              </div>
-                              {item.metode && item.metode.length > 0 && (
-                                <div className="mt-2">
-                                  <p className="text-xs font-semibold text-purple-400 mb-1">
-                                    Metode Belajar:
-                                  </p>
-                                  <div className="flex flex-wrap gap-1 sm:gap-2">
-                                    {item.metode.map((method, i) => (
-                                      <span
-                                        key={i}
-                                        className="inline-block text-xs bg-purple-600/20 text-purple-300 px-2 sm:px-2.5 py-1 rounded-full"
-                                      >
-                                        {method}
-                                      </span>
-                                    ))}
-                                  </div>
-                                </div>
-                              )}
-                              {item.tips && item.tips.length > 0 && (
-                                <div>
-                                  <p className="text-xs font-semibold text-purple-400 mb-1">
-                                    Tips & Trik:
-                                  </p>
-                                  <ul className="text-xs space-y-1 list-disc list-inside pl-2">
-                                    {item.tips.map((tip, i) => (
-                                      <li
-                                        key={i}
-                                        className="text-muted-foreground"
-                                      >
-                                        {tip}
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+              <div className="space-y-6">
+                {item.questions.map((q: QuizQuestion, index: number) => (
+                  <QuizCard key={index} question={q} index={index + 1} />
                 ))}
               </div>
-            </div>
-          </div>
-        ) : (
-          <div className="flex flex-col items-center justify-center h-full text-center py-8 sm:py-12">
-            <div className="text-muted-foreground mb-4">
-              <Bot className="w-12 h-12 sm:w-16 sm:h-16 mx-auto opacity-30 mb-3 sm:mb-4 text-purple-600" />
-              <p className="text-sm sm:text-lg">
-                Mulai dengan mengisi form di bawah untuk membuat rencana belajar
-                Anda
+            </motion.section>
+          ))}
+        </main>
+      </div>
+    </div>
+  )
+}
+
+
+const ContentRenderer = ({ content }: { content: ContentBlock[] }) => {
+  return (
+    <div className="space-y-4">
+      {content.map((block, index) => {
+        switch (block.type) {
+          case "paragraph":
+            return (
+              <p
+                key={index}
+                className="text-muted-foreground leading-relaxed"
+              >
+                {block.text}
               </p>
-            </div>
-          </div>
-        )}
+            )
+          case "code":
+            return (
+              <div key={index} className="my-6">
+                <SyntaxHighlighter
+                  language={block.language}
+                  style={atomDark}
+                  PreTag="div"
+                  className="rounded-lg"
+                  customStyle={{ background: "#1a1a1a" }}
+                >
+                  {String(block.code).trim()}
+                </SyntaxHighlighter>
+              </div>
+            )
+          default:
+            return null
+        }
+      })}
+    </div>
+  )
+}
+
+const QuizCard = ({ question, index }: { question: QuizQuestion; index: number }) => {
+  const [selectedOption, setSelectedOption] = useState<string | null>(null)
+  const [showAnswer, setShowAnswer] = useState(false)
+
+  const handleOptionClick = (option: string) => {
+    if (showAnswer) return
+    setSelectedOption(option)
+    setShowAnswer(true)
+  }
+
+  const getOptionStyle = (option: string) => {
+    if (!showAnswer) {
+      return "border-border/40 hover:bg-muted/80"
+    }
+    if (option === question.answer) {
+      return "bg-green-600/20 border-green-600 text-green-300"
+    }
+    if (option === selectedOption) {
+      return "bg-red-600/20 border-red-600 text-red-300"
+    }
+    return "border-border/40"
+  }
+
+  return (
+    <div className="bg-muted/30 border border-border/40 rounded-lg p-5">
+      <p className="text-sm font-semibold text-purple-600 mb-2">
+        {/* 10. TRANSLATED */}
+        Question #{index} - {question.title}
+      </p>
+      <p className="font-medium text-foreground mb-4">{question.question}</p>
+
+      <div className="space-y-3">
+        {question.options.map((option: string) => (
+          <button
+            key={option}
+            onClick={() => handleOptionClick(option)}
+            disabled={showAnswer}
+            className={`w-full text-left p-3 border rounded-lg transition ${getOptionStyle(
+              option
+            )} ${!showAnswer ? "cursor-pointer" : "cursor-not-allowed"}`}
+          >
+            {option}
+          </button>
+        ))}
       </div>
 
-      <div className="mt-auto pt-6 sm:pt-8 border-t border-border/40 w-full">
-        <div className="bg-card border border-border/40 rounded-xl sm:rounded-2xl p-4 sm:p-6 shadow-xl">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault()
-              handleGenerate()
-            }}
-            className="space-y-3 sm:space-y-4"
+      <AnimatePresence>
+        {showAnswer && (
+          <motion.div
+            initial={{ opacity: 0, height: 0, marginTop: 0 }}
+            animate={{ opacity: 1, height: "auto", marginTop: "1.5rem" }}
+            className="border-t border-border/40 pt-4"
           >
-             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-              <div className="col-span-1 sm:col-span-3">
-                <label className="block text-xs sm:text-sm font-medium mb-2">
-                  Pilih Materi Belajar
-                </label>
-                <Select value={materi} onValueChange={setMateri}>
-                  <SelectTrigger className="bg-background border-border/40 text-sm">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {materiList.map((m) => (
-                      <SelectItem key={m} value={m}>
-                        {m}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+            {selectedOption === question.answer ? (
+              <div className="flex items-center gap-2 text-green-500 font-medium mb-3">
+                {/* 11. TRANSLATED */}
+                <CheckCircle size={18} /> Correct Answer!
               </div>
+            ) : (
+              <div className="flex items-center gap-2 text-red-500 font-medium mb-3">
+                {/* 12. TRANSLATED */}
+                <XCircle size={18} /> Incorrect Answer.
+              </div>
+            )}
+
+            <div className="flex items-start gap-3 text-sm text-muted-foreground p-3 bg-background rounded-lg">
+              <Lightbulb
+                size={16}
+                className="text-purple-500 shrink-0 mt-0.5"
+              />
               <div>
-                <label className="block text-xs sm:text-sm font-medium mb-2">
-                  Durasi Belajar
-                </label>
-                <Select value={durasi} onValueChange={setDurasi}>
-                  <SelectTrigger className="bg-background border-border/40 text-sm">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {durasiOptions.map((d) => (
-                      <SelectItem key={d} value={d}>
-                        {d}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <label className="block text-xs sm:text-sm font-medium mb-2">
-                  Tipe User
-                </label>
-                <Select value={tipeUser} onValueChange={setTipeUser}>
-                  <SelectTrigger className="bg-background border-border/40 text-sm">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {tipeUserOptions.map((t) => (
-                      <SelectItem key={t} value={t}>
-                        {t}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="flex justify-end pt-3 sm:pt-0 col-span-1 sm:col-span-1">
-                <Button
-                  type="submit"
-                  disabled={loading}
-                  className="bg-purple-600 hover:bg-purple-700 text-white px-4 sm:px-6 gap-2 text-sm sm:text-base w-full sm:w-auto"
-                >
-                  {loading ? (
-                    <>
-                      <svg
-                        className="w-4 h-4 animate-spin"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        />
-                      </svg>
-                      Generating...
-                    </>
-                  ) : (
-                    <>
-                      <svg
-                        className="w-4 h-4 rotate-90"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M16.6915026,12.4744748 L3.50612381,13.2599618 C3.19218622,13.2599618 3.03521743,13.4170592 3.03521743,13.5741566 L1.15159189,20.0151496 C0.8376543,20.8006365 0.99,21.89 1.77946707,22.52 C2.41,22.99 3.50612381,23.1 4.13399899,22.8429026 L21.714504,14.0454487 C22.6563168,13.5741566 23.1272231,12.6315722 22.9702544,11.6889879 L4.13399899,1.16346272 C3.34915502,0.9 2.40734225,1.00636533 1.77946707,1.4776575 C0.994623095,2.10604706 0.837654326,3.0486314 1.15159189,3.99721575 L3.03521743,10.4382088 C3.03521743,10.5953061 3.19218622,10.7524035 3.50612381,10.7524035 L16.6915026,11.5378905 C16.6915026,11.5378905 17.1624089,11.5378905 17.1624089,12.0091827 C17.1624089,12.4804748 16.6915026,12.4744748 16.6915026,12.4744748 Z" />
-                      </svg>
-                      Generate
-                    </>
-                  )}
-                </Button>
+                {/* 13. TRANSLATED */}
+                <span className="font-semibold text-foreground">Explanation:</span>{" "}
+                {question.explanation}
               </div>
             </div>
-          </form>
-        </div>
-      </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

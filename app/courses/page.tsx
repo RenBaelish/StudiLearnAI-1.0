@@ -59,7 +59,9 @@ export default function CoursesPage() {
 
   const navContent = (
     <>
-      <h3 className="font-semibold text-sm text-foreground mb-4">Pilih Bahasa</h3>
+      <h3 className="font-semibold text-sm text-foreground mb-4">
+        Choose Language
+      </h3>
       <ul className="space-y-2 text-sm">
         <li>
           <button
@@ -121,7 +123,7 @@ export default function CoursesPage() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden w-full mb-4 px-4 py-2 bg-muted border border-border/40 rounded-lg text-sm font-medium text-foreground hover:bg-muted/80 transition flex justify-between items-center"
           >
-            <span>{mobileMenuOpen ? "Tutup Menu" : "Pilih Bahasa"}</span>
+            <span>{mobileMenuOpen ? "Close Menu" : "Choose Language"}</span>
             {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
           </button>
 
@@ -155,22 +157,23 @@ export default function CoursesPage() {
             className="scroll-mt-24"
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6">
-              Mulai Belajar Python
+              Start Learning Python
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
-              Python adalah bahasa pemrograman serbaguna yang terkenal dengan
-              sintaksnya yang mudah dibaca. Sangat cocok untuk pemula dan
-              digunakan secara luas dalam pengembangan web, data science,
-              automasi, dan kecerdasan buatan.
+              Python is a versatile programming language known for its
+              easy-to-read syntax. It's perfect for beginners and
+              widely used in web development, data science,
+              automation, and artificial intelligence.
             </p>
             <Link
               href="/courses/python"
               className="inline-flex items-center gap-2 bg-purple-600 text-white px-5 py-2 rounded-lg font-medium transition hover:bg-purple-700"
             >
-              Lihat Materi Python <ArrowRight size={16} />
+              View Python Materials <ArrowRight size={16} />
             </Link>
           </motion.section>
 
+          {/* 4. TRANSLATED: Bagian Golang */}
           <motion.section
             id="golang"
             initial="hidden"
@@ -180,22 +183,23 @@ export default function CoursesPage() {
             className="scroll-mt-24"
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6">
-              Mulai Belajar Golang (Go)
+              Start Learning Golang (Go)
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
-              Go (atau Golang) adalah bahasa yang efisien dan *concurrent* yang
-              dibuat oleh Google. Bahasa ini sangat populer untuk membangun
-              layanan backend, infrastruktur cloud, dan alat *command-line*
-              berkinerja tinggi.
+              Go (or Golang) is an efficient and concurrent language
+              created by Google. It is very popular for building
+              backend services, cloud infrastructure, and high-performance
+              command-line tools.
             </p>
             <Link
               href="/courses/golang"
               className="inline-flex items-center gap-2 bg-purple-600 text-white px-5 py-2 rounded-lg font-medium transition hover:bg-purple-700"
             >
-              Lihat Materi Golang <ArrowRight size={16} />
+              View Golang Materials <ArrowRight size={16} />
             </Link>
           </motion.section>
 
+          {/* 5. TRANSLATED: Bagian Java */}
           <motion.section
             id="java"
             initial="hidden"
@@ -205,22 +209,23 @@ export default function CoursesPage() {
             className="scroll-mt-24"
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6">
-              Mulai Belajar Java
+              Start Learning Java
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
-              Java adalah bahasa pemrograman *object-oriented* yang kuat dan
-              *platform-independent*. Dengan prinsip "Write Once, Run Anywhere",
-              Java menjadi andalan untuk aplikasi enterprise, pengembangan
-              Android, dan sistem backend berskala besar.
+              Java is a powerful, platform-independent, object-oriented
+              programming language. With its "Write Once, Run Anywhere"
+              principle, Java is a mainstay for enterprise applications,
+              Android development, and large-scale backend systems.
             </p>
             <Link
               href="/courses/java"
               className="inline-flex items-center gap-2 bg-purple-600 text-white px-5 py-2 rounded-lg font-medium transition hover:bg-purple-700"
             >
-              Lihat Materi Java <ArrowRight size={16} />
+              View Java Materials <ArrowRight size={16} />
             </Link>
           </motion.section>
 
+          {/* 6. TRANSLATED: Bagian C++ */}
           <motion.section
             id="cpp"
             initial="hidden"
@@ -230,20 +235,20 @@ export default function CoursesPage() {
             className="scroll-mt-24"
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6">
-              Mulai Belajar C++
+              Start Learning C++
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
-              C++ adalah bahasa berkinerja tinggi yang memberi Anda kontrol
-              penuh atas sumber daya sistem. Bahasa ini adalah pilihan utama
-              untuk pengembangan game (game engine), sistem operasi,
-              *embedded systems*, dan aplikasi yang membutuhkan performa
-              maksimal.
+              C++ is a high-performance language that gives you
+              complete control over system resources. It is the top choice
+              for game development (game engines), operating systems,
+              embedded systems, and applications requiring
+              maximum performance.
             </p>
             <Link
               href="/courses/cpp"
               className="inline-flex items-center gap-2 bg-purple-600 text-white px-5 py-2 rounded-lg font-medium transition hover:bg-purple-700"
             >
-              Lihat Materi C++ <ArrowRight size={16} />
+              View C++ Materials <ArrowRight size={16} />
             </Link>
           </motion.section>
         </main>

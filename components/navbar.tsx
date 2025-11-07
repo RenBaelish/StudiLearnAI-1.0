@@ -67,9 +67,11 @@ export function Navbar() {
               <Link href="/courses" className={cn("text-sm font-medium transition", "text-foreground/70 hover:text-foreground")}>
                 Courses
               </Link>
-              <Link href="/chatbot" className={cn("text-sm font-medium transition", "text-foreground/70 hover:text-foreground")}>
-                Chatbot
+
+              <Link href="/study-plan" className={cn("text-sm font-medium transition", "text-foreground/70 hover:text-foreground")}>
+                Study Plan
               </Link>
+
               <Link href="/docs" className={cn("text-sm font-medium transition", "text-foreground/70 hover:text-foreground")}>
                 Documentation
               </Link>
@@ -114,7 +116,11 @@ export function Navbar() {
               <div className="flex flex-col gap-4 px-4 py-4">
                 <Link href="/" className="text-sm font-medium text-foreground/70 hover:text-foreground transition" onClick={() => setIsOpen(false)}>Home</Link>
                 <Link href="/courses" className="text-sm font-medium text-foreground/70 hover:text-foreground transition" onClick={() => setIsOpen(false)}>Courses</Link>
-                <Link href="/chatbot" className="text-sm font-medium text-foreground/70 hover:text-foreground transition" onClick={() => setIsOpen(false)}>Chatbot</Link>
+
+                <Link href="/study-plan" className="text-sm font-medium text-foreground/70 hover:text-foreground transition" onClick={() => setIsOpen(false)}>
+                  Study Plan
+                </Link>
+
                 <Link href="/docs" className="text-sm font-medium text-foreground/70 hover:text-foreground transition" onClick={() => setIsOpen(false)}>Documentation</Link>
 
                 <div className="pt-2 border-t border-border/40">

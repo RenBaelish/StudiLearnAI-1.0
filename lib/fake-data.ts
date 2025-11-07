@@ -1,21 +1,10 @@
 
-export interface StudyPlanItem {
-  minggu: number
-  hari: string
-  tanggal: string
-  waktu: string
-  judul: string
-  materi: string
-  keterangan: string
-  metode: string[]
-  tips: string[]
-  url: string
-}
+import type { StudyPlanItem } from "./types";
 
+export type { StudyPlanItem };
 
-export const materiList = ["Python", "Golang", "Java", "C++"]
+export const subjectList = ["Python", "Golang", "Java", "C++"];
 
-export const durasiOptions = ["1 Minggu", "2 Minggu", "1 Bulan"]
+export const durationOptions = ["1 Week", "2 Weeks", "1 Month"];
 
-export const tipeUserOptions = ["Mahasiswa", "Pekerja", "Pelajar"]
-
+export const userTypeOptions = ["Student", "Professional"];

@@ -9,21 +9,13 @@ import courseData from "@/lib/content/java-course"
 import type {
   CourseSection,
   QuizQuestion,
-} from "@/lib/content/python-course"
+  AssessmentData as AssessmentSection,
+  ContentBlock,
+} from "@/lib/content/java-course"
 
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
 import { atomDark } from "react-syntax-highlighter/dist/esm/styles/prism"
 
-type ContentBlock =
-  | { type: "paragraph"; text: string }
-  | { type: "code"; language: string; code: string }
-
-interface AssessmentSection {
-  id: string
-  title: string
-  description: string
-  questions: QuizQuestion[]
-}
 
 const mobileMenuVariants: Variants = {
   hidden: { opacity: 0, height: 0, y: -20 },
@@ -44,7 +36,7 @@ const sectionVariants: Variants = {
 }
 
 const { materials, assessments } = courseData
-const allSections = [...materials, ...assessments]
+const allSections = [...materials, ...(assessments as AssessmentSection[])]
 
 export default function JavaCoursePage() {
   const [activeSection, setActiveSection] = useState(materials[0]?.id || "")
@@ -80,7 +72,7 @@ export default function JavaCoursePage() {
   const navContent = (
     <>
       <h3 className="font-semibold text-sm text-foreground mb-4">
-        Materi Pembelajaran
+        Learning Materials
       </h3>
       <ul className="space-y-2 text-sm">
         {materials.map((item: CourseSection) => (
@@ -100,7 +92,7 @@ export default function JavaCoursePage() {
       </ul>
 
       <h3 className="font-semibold text-sm text-foreground mb-4 mt-6">
-        Uji Pemahaman
+        Check Your Understanding
       </h3>
       <ul className="space-y-2 text-sm">
         {assessments.map((item: AssessmentSection) => (
@@ -130,14 +122,14 @@ export default function JavaCoursePage() {
             className="hidden md:inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition mb-5"
           >
             <ArrowLeft size={14} />
-            Kembali ke Pilihan Kursus
+            Back to Courses
           </Link>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden w-full mb-4 px-4 py-2 bg-muted border border-border/40 rounded-lg text-sm font-medium text-foreground hover:bg-muted/80 transition flex justify-between items-center"
           >
-            <span>{mobileMenuOpen ? "Tutup Menu" : "Daftar Materi"}</span>
+            <span>{mobileMenuOpen ? "Close Menu" : "Table of Contents"}</span>
             {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
           </button>
 
@@ -154,7 +146,7 @@ export default function JavaCoursePage() {
                   className="flex items-center gap-2 text-sm text-muted-foreground p-3 border-b border-border/40 mb-2"
                 >
                   <ArrowLeft size={14} />
-                  Kembali ke Pilihan Kursus
+                  Back to Courses
                 </Link>
                 {navContent}
               </motion.nav>
@@ -180,7 +172,7 @@ export default function JavaCoursePage() {
               <h2 className="text-2xl sm:text-3xl font-bold mb-4">
                 {item.title}
               </h2>
-              <ContentRenderer content={item.content as ContentBlock[]} />
+              <ContentRenderer content={item.content} />
             </motion.section>
           ))}
 
@@ -213,7 +205,6 @@ export default function JavaCoursePage() {
     </div>
   )
 }
-
 
 const ContentRenderer = ({ content }: { content: ContentBlock[] }) => {
   return (
@@ -251,7 +242,6 @@ const ContentRenderer = ({ content }: { content: ContentBlock[] }) => {
   )
 }
 
-
 const QuizCard = ({ question, index }: { question: QuizQuestion; index: number }) => {
   const [selectedOption, setSelectedOption] = useState<string | null>(null)
   const [showAnswer, setShowAnswer] = useState(false)
@@ -278,7 +268,7 @@ const QuizCard = ({ question, index }: { question: QuizQuestion; index: number }
   return (
     <div className="bg-muted/30 border border-border/40 rounded-lg p-5">
       <p className="text-sm font-semibold text-purple-600 mb-2">
-        Soal #{index} - {question.title}
+        Question #{index} - {question.title}
       </p>
       <p className="font-medium text-foreground mb-4">{question.question}</p>
 
@@ -306,23 +296,21 @@ const QuizCard = ({ question, index }: { question: QuizQuestion; index: number }
           >
             {selectedOption === question.answer ? (
               <div className="flex items-center gap-2 text-green-500 font-medium mb-3">
-                <CheckCircle size={18} /> Jawaban Benar!
+                <CheckCircle size={18} /> Correct Answer!
               </div>
             ) : (
               <div className="flex items-center gap-2 text-red-500 font-medium mb-3">
-                <XCircle size={18} /> Jawaban Salah.
+                <XCircle size={18} /> Incorrect Answer.
               </div>
             )}
 
             <div className="flex items-start gap-3 text-sm text-muted-foreground p-3 bg-background rounded-lg">
-
               <Lightbulb
                 size={16}
                 className="text-purple-500 shrink-0 mt-0.5"
               />
-
               <div>
-                <span className="font-semibold text-foreground">Penjelasan:</span>{" "}
+                <span className="font-semibold text-foreground">Explanation:</span>{" "}
                 {question.explanation}
               </div>
             </div>
