@@ -46,8 +46,8 @@ Pastikan Anda memiliki [Node.js](https://nodejs.org/) (v18 atau lebih baru) dan 
 ### 2. Kloning Repositori
 
 ```bash
-git clone https://github.com/username-anda/nama-repo-anda.git
-cd nama-repo-anda
+git clone https://github.com/RenBaelish/StudiPlanAI-1.0.git
+cd StudiPlanAI0-1.0
 ```
 ### 3. Instalasi Dependensi
 
