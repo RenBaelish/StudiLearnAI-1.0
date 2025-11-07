@@ -130,7 +130,7 @@ const ujianQuestions: QuizQuestion[] = [
         question: "Apa yang terjadi jika variabel didefinisikan di dalam fungsi dan Anda mencoba mengaksesnya di luar fungsi?",
         options: ["Nilainya akan menjadi Global", "Program akan Error (NameError)", "Nilainya akan tetap Null", "Nilainya akan ditampilkan"],
         answer: "Program akan Error (NameError)",
-        explanation: "Variabel yang didefinisikan di dalam fungsi bersifat Lokal, dan mencoba mengaksesnya di luar *scope* akan menghasilkan `NameError`."
+        explanation: "Variabel yang didefinisikan di dalam fungsi bersifat Lokal, dan mencoba mengaksesnya di luar scope akan menghasilkan `NameError`."
     },
     {
         title: "Struktur Data",

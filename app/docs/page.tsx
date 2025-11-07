@@ -204,7 +204,7 @@ export default function DocsPage() {
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   Menyediakan materi pembelajaran terstruktur untuk 4 bahasa
                   pemrograman (Python, Golang, Java, C++). Setiap materi
-                  disajikan dalam format *long-scroll* dengan navigasi sidebar
+                  disajikan dalam format long-scroll dengan navigasi sidebar
                   dan dilengkapi kuis interaktif di akhir sesi untuk menguji
                   pemahaman pengguna.
                 </p>
@@ -217,7 +217,7 @@ export default function DocsPage() {
                   Fitur inti yang memungkinkan pengguna membuat rencana belajar
                   kustom. Pengguna memilih materi, durasi, dan tipe user (misal:
                   Mahasiswa). API lokal kemudian akan menggenerasi jadwal
-                  lengkap dengan tanggal *real-time*, alokasi materi per hari,
+                  lengkap dengan tanggal real-time, alokasi materi per hari,
                   rekomendasi metode belajar, dan link langsung ke materi kursus.
                 </p>
               </div>
@@ -229,7 +229,7 @@ export default function DocsPage() {
                   Fungsi pencarian global yang memungkinkan pengguna mencari
                   konten di semua materi kursus. API pencarian akan memindai
                   judul dan isi paragraf dari file konten statis dan
-                  mengembalikan hasil yang relevan, lengkap dengan *snippet*
+                  mengembalikan hasil yang relevan, lengkap dengan snippet
                   teks dan link langsung ke bagian materi tersebut.
                 </p>
               </div>
@@ -258,7 +258,7 @@ export default function DocsPage() {
                     modern dengan Server Components.
                   </li>
                   <li>
-                    <strong>TypeScript:</strong> Menjamin *type safety* dan
+                    <strong>TypeScript:</strong> Menjamin type safety dan
                     skalabilitas kode.
                   </li>
                   <li>
@@ -275,7 +275,7 @@ export default function DocsPage() {
                   </li>
                   <li>
                     <strong>React Syntax Highlighter:</strong> Untuk
-                    menampilkan *snippet* kode di materi kursus dengan *highlight*
+                    menampilkan snippet kode di materi kursus dengan highlight
                     yang benar.
                   </li>
                 </ul>
@@ -286,14 +286,14 @@ export default function DocsPage() {
                 </h3>
                 <ul className="list-disc list-inside text-sm sm:text-base text-muted-foreground space-y-2 ml-2">
                   <li>
-                    <strong>Next.js API Routes:</strong> Backend *serverless*
+                    <strong>Next.js API Routes:</strong> Backend serverless
                     untuk menangani logika Chatbot dan Pencarian.
                   </li>
                   <li>
                     <strong>Konten Statis (.ts):</strong> Semua materi kursus,
                     bank soal, dan kuis disimpan sebagai file TypeScript
                     (`lib/content/`) yang diekspor sebagai data. Pendekatan ini
-                    menghasilkan performa *build-time* yang sangat cepat dan
+                    menghasilkan performa build-time yang sangat cepat dan
                     menghilangkan kebutuhan akan database eksternal untuk
                     konten.
                   </li>
@@ -324,7 +324,7 @@ export default function DocsPage() {
                   1. Generasi Kode & Boilerplate
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  Blackbox.ai sangat membantu dalam membuat *boilerplate*
+                  Blackbox.ai sangat membantu dalam membuat boilerplate
                   komponen React/Next.js (misalnya, membuat komponen `QuizCard`
                   awal), struktur layout, dan styling yang kompatibel dengan
                   Tailwind CSS.
@@ -335,7 +335,7 @@ export default function DocsPage() {
                   2. Refactoring & Debugging
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  AI digunakan untuk melakukan *refactor* kode. Contohnya, saat
+                  AI digunakan untuk melakukan refactor kode. Contohnya, saat
                   mengubah logika generator rencana belajar di API route, AI
                   membantu memperbarui struktur data dan memastikan semua tipe
                   data tetap sinkron. AI juga membantu mengidentifikasi error
