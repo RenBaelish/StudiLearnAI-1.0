@@ -391,8 +391,7 @@ export default function DocsPage() {
                   Integrasi AI (LLM)
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  Mengintegrasikan Chatbot dengan LLM asli (seperti Gemini atau
-                  API Blackbox) untuk menjawab pertanyaan pengguna secara
+                  Mengintegrasikan Chatbot dengan LLM asli (seperti API Blackbox) untuk menjawab pertanyaan pengguna secara
                   langsung berdasarkan konteks materi yang ada (RAG).
                 </p>
               </div>
