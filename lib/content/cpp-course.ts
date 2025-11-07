@@ -18,17 +18,14 @@ export interface QuizQuestion {
 }
 
 
-/** Extends the base CourseSection to add the 'content' block */
 export interface CourseSection extends BaseCourseSection {
   content: ContentBlock[];
 }
 
-/** Extends the base AssessmentData to add the 'questions' array */
 export interface AssessmentData extends BaseAssessmentData {
   questions: QuizQuestion[];
 }
 
-/** Extends the base CourseData to use our local extended types */
 export interface CourseData extends BaseCourseData {
   materials: CourseSection[];
   assessments: AssessmentData[];
@@ -199,7 +196,7 @@ const courseData: CourseData = {
       content: [
         {
           type: "paragraph",
-          text: "This is the most important concept in C++. A **Pointer** is a variable that stores the memory address of another variable.",
+          text: "This is the most important concept in C++. A Pointer is a variable that stores the memory address of another variable.",
         },
 
         {

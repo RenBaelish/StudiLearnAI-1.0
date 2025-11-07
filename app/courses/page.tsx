@@ -173,7 +173,6 @@ export default function CoursesPage() {
             </Link>
           </motion.section>
 
-          {/* 4. TRANSLATED: Bagian Golang */}
           <motion.section
             id="golang"
             initial="hidden"
@@ -199,7 +198,6 @@ export default function CoursesPage() {
             </Link>
           </motion.section>
 
-          {/* 5. TRANSLATED: Bagian Java */}
           <motion.section
             id="java"
             initial="hidden"
@@ -225,7 +223,6 @@ export default function CoursesPage() {
             </Link>
           </motion.section>
 
-          {/* 6. TRANSLATED: Bagian C++ */}
           <motion.section
             id="cpp"
             initial="hidden"

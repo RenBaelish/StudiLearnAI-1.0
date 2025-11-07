@@ -18,17 +18,17 @@ export interface QuizQuestion {
 }
 
 
-/** Extends the base CourseSection to add the 'content' block */
+/ Extends the base CourseSection to add the 'content' block */
 export interface CourseSection extends BaseCourseSection {
   content: ContentBlock[];
 }
 
-/** Extends the base AssessmentData to add the 'questions' array */
+/ Extends the base AssessmentData to add the 'questions' array */
 export interface AssessmentData extends BaseAssessmentData {
   questions: QuizQuestion[];
 }
 
-/** Extends the base CourseData to use our local extended types */
+/ Extends the base CourseData to use our local extended types */
 export interface CourseData extends BaseCourseData {
   materials: CourseSection[];
   assessments: AssessmentData[];
@@ -163,10 +163,10 @@ const courseData: CourseData = {
       title: "3. Arrays, Slices, & Maps",
       content: [
         { type: "paragraph", text: "Go has three main collection data structures:" },
-        { type: "paragraph", text: "1. **Array**: Fixed-size. Rarely used directly." },
-        { type: "paragraph", text: "2. **Slice**: Dynamic and much more common. It's a 'view' into an array." },
+        { type: "paragraph", text: "1. Array: Fixed-size. Rarely used directly." },
+        { type: "paragraph", text: "2. Slice: Dynamic and much more common. It's a 'view' into an array." },
 
-        { type: "paragraph", text: "3. **Map**: Key-Value pairs (like a Dictionary in Python)." },
+        { type: "paragraph", text: "3. Map: Key-Value pairs (like a Dictionary in Python)." },
         {
           type: "code",
           language: "go",

@@ -18,17 +18,17 @@ export interface QuizQuestion {
 }
 
 
-/** Extends the base CourseSection to add the 'content' block */
+/ Extends the base CourseSection to add the 'content' block */
 export interface CourseSection extends BaseCourseSection {
   content: ContentBlock[];
 }
 
-/** Extends the base AssessmentData to add the 'questions' array */
+/ Extends the base AssessmentData to add the 'questions' array */
 export interface AssessmentData extends BaseAssessmentData {
   questions: QuizQuestion[];
 }
 
-/** Extends the base CourseData to use our local extended types */
+/ Extends the base CourseData to use our local extended types */
 export interface CourseData extends BaseCourseData {
   materials: CourseSection[];
   assessments: AssessmentData[];
@@ -185,11 +185,11 @@ const courseData: CourseData = {
       content: [
         {
           type: "paragraph",
-          text: "Java is an OOP-centric language. A **Class** is the 'blueprint'. An **Object** is the 'instance' or the actual product built from that blueprint.",
+          text: "Java is an OOP-centric language. A Class is the 'blueprint'. An Object is the 'instance' or the actual product built from that blueprint.",
         },
         {
           type: "paragraph",
-          text: "A Class consists of **fields** (variables/data) and **methods** (functions/behavior).",
+          text: "A Class consists of fields (variables/data) and methods (functions/behavior).",
         },
         {
           type: "code",
@@ -206,12 +206,12 @@ const courseData: CourseData = {
       content: [
         {
           type: "paragraph",
-          text: "**Encapsulation** is the practice of hiding data (fields) using `private` and only exposing them through 'getter' and 'setter' methods.",
+          text: "Encapsulation is the practice of hiding data (fields) using `private` and only exposing them through 'getter' and 'setter' methods.",
         },
 
         {
           type: "paragraph",
-          text: "**Inheritance** allows one class (child) to inherit fields and methods from another class (parent) using the `extends` keyword.",
+          text: "Inheritance allows one class (child) to inherit fields and methods from another class (parent) using the `extends` keyword.",
         },
 
         {
@@ -233,15 +233,15 @@ const courseData: CourseData = {
         },
         {
           type: "paragraph",
-          text: "1. **List**: An ordered collection, allows duplicates. (Common implementation: `ArrayList`).",
+          text: "1. List: An ordered collection, allows duplicates. (Common implementation: `ArrayList`).",
         },
         {
           type: "paragraph",
-          text: "2. **Set**: An unordered collection, does NOT allow duplicates. (Common implementation: `HashSet`).",
+          text: "2. Set: An unordered collection, does NOT allow duplicates. (Common implementation: `HashSet`).",
         },
         {
           type: "paragraph",
-          text: "3. **Map**: A collection of Key-Value pairs. (Common implementation: `HashMap`).",
+          text: "3. Map: A collection of Key-Value pairs. (Common implementation: `HashMap`).",
         },
 
         {

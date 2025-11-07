@@ -18,17 +18,17 @@ export interface QuizQuestion {
 }
 
 
-/** Extends the base CourseSection to add the 'content' block */
+/ Extends the base CourseSection to add the 'content' block */
 export interface CourseSection extends BaseCourseSection {
   content: ContentBlock[];
 }
 
-/** Extends the base AssessmentData to add the 'questions' array */
+/ Extends the base AssessmentData to add the 'questions' array */
 export interface AssessmentData extends BaseAssessmentData {
   questions: QuizQuestion[];
 }
 
-/** Extends the base CourseData to use our local extended types */
+/ Extends the base CourseData to use our local extended types */
 export interface CourseData extends BaseCourseData {
   materials: CourseSection[];
   assessments: AssessmentData[];
@@ -206,7 +206,7 @@ const courseData: CourseData = {
       title: "3. Operators & Expressions",
       content: [
         { type: "paragraph", text: "Operators are special symbols to perform operations. An expression is a combination of operators and operands that results in a value." },
-        { type: "paragraph", text: "Arithmetic Operators include: `+` (Addition), `-` (Subtraction), `*` (Multiplication), `/` (Float Division), `//` (Integer Division), `%` (Modulus/Remainder), and `**` (Exponent)." },
+        { type: "paragraph", text: "Arithmetic Operators include: `+` (Addition), `-` (Subtraction), `*` (Multiplication), `/` (Float Division), `//` (Integer Division), `%` (Modulus/Remainder), and `` (Exponent)." },
         { type: "paragraph", text: "Comparison (Relational) Operators like `==`, `!=`, `>`, `<`, `>=`, `<=` produce a Boolean value (True/False)." },
         { type: "paragraph", text: "Logical Operators (`and`, `or`, `not`) are used to combine or invert Boolean conditions." },
         {

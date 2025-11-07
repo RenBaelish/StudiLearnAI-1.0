@@ -5,21 +5,18 @@ import Link from "next/link"
 import { Menu, X, CheckCircle, XCircle, Lightbulb, ArrowLeft } from "lucide-react"
 import { motion, Variants, AnimatePresence } from "framer-motion"
 
-// 1. FIXED: Import data from cpp-course
+
 import courseData from "@/lib/content/cpp-course"
-// 2. FIXED: Import types from cpp-course, not python-course
+
 import type {
   CourseSection,
   QuizQuestion,
-  AssessmentData as AssessmentSection, // Use alias to match your code
+  AssessmentData as AssessmentSection,
   ContentBlock,
 } from "@/lib/content/cpp-course"
 
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
 import { atomDark } from "react-syntax-highlighter/dist/esm/styles/prism"
-
-// 3. REMOVED: Duplicate type definitions (ContentBlock, AssessmentSection)
-//    They are now imported from the correct file above.
 
 const mobileMenuVariants: Variants = {
   hidden: { opacity: 0, height: 0, y: -20 },
@@ -40,10 +37,8 @@ const sectionVariants: Variants = {
 }
 
 const { materials, assessments } = courseData
-// Cast to the imported (and aliased) type
 const allSections = [...materials, ...(assessments as AssessmentSection[])]
 
-// 4. FIXED: Renamed function to CppCoursePage
 export default function CppCoursePage() {
   const [activeSection, setActiveSection] = useState(materials[0]?.id || "")
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -75,7 +70,6 @@ export default function CppCoursePage() {
     }
   }
 
-  // 5. TRANSLATED: Navigation content
   const navContent = (
     <>
       <h3 className="font-semibold text-sm text-foreground mb-4">
@@ -129,7 +123,6 @@ export default function CppCoursePage() {
             className="hidden md:inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition mb-5"
           >
             <ArrowLeft size={14} />
-            {/* 6. TRANSLATED */}
             Back to Courses
           </Link>
 
@@ -137,7 +130,6 @@ export default function CppCoursePage() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden w-full mb-4 px-4 py-2 bg-muted border border-border/40 rounded-lg text-sm font-medium text-foreground hover:bg-muted/80 transition flex justify-between items-center"
           >
-            {/* 7. TRANSLATED */}
             <span>{mobileMenuOpen ? "Close Menu" : "Table of Contents"}</span>
             {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
           </button>
@@ -155,7 +147,6 @@ export default function CppCoursePage() {
                   className="flex items-center gap-2 text-sm text-muted-foreground p-3 border-b border-border/40 mb-2"
                 >
                   <ArrowLeft size={14} />
-                  {/* 8. TRANSLATED */}
                   Back to Courses
                 </Link>
                 {navContent}
@@ -182,7 +173,6 @@ export default function CppCoursePage() {
               <h2 className="text-2xl sm:text-3xl font-bold mb-4">
                 {item.title}
               </h2>
-              {/* 9. FIXED: Removed unnecessary type assertion */}
               <ContentRenderer content={item.content} />
             </motion.section>
           ))}
@@ -279,7 +269,6 @@ const QuizCard = ({ question, index }: { question: QuizQuestion; index: number }
   return (
     <div className="bg-muted/30 border border-border/40 rounded-lg p-5">
       <p className="text-sm font-semibold text-purple-600 mb-2">
-        {/* 10. TRANSLATED */}
         Question #{index} - {question.title}
       </p>
       <p className="font-medium text-foreground mb-4">{question.question}</p>
@@ -308,12 +297,10 @@ const QuizCard = ({ question, index }: { question: QuizQuestion; index: number }
           >
             {selectedOption === question.answer ? (
               <div className="flex items-center gap-2 text-green-500 font-medium mb-3">
-                {/* 11. TRANSLATED */}
                 <CheckCircle size={18} /> Correct Answer!
               </div>
             ) : (
               <div className="flex items-center gap-2 text-red-500 font-medium mb-3">
-                {/* 12. TRANSLATED */}
                 <XCircle size={18} /> Incorrect Answer.
               </div>
             )}
@@ -324,7 +311,6 @@ const QuizCard = ({ question, index }: { question: QuizQuestion; index: number }
                 className="text-purple-500 shrink-0 mt-0.5"
               />
               <div>
-                {/* 13. TRANSLATED */}
                 <span className="font-semibold text-foreground">Explanation:</span>{" "}
                 {question.explanation}
               </div>

@@ -256,7 +256,6 @@ export default function DocsPage() {
             </div>
           </motion.section>
 
-          {/* --- PERUBAHAN STYLE DIMULAI DI SINI --- */}
           <motion.section
             id="how-to-use"
             initial="hidden"
@@ -269,7 +268,6 @@ export default function DocsPage() {
               How to Use (User Guide)
             </h2>
             <div className="space-y-4">
-              {/* 1. Style diubah ke 'bg-purple-600/10' */}
               <div className="bg-purple-600/10 border border-purple-600/20 rounded-lg p-4 sm:p-5">
                 <h3 className="font-semibold text-base sm:text-lg mb-2 text-purple-400">
                   Step 1: Generate Your First Plan
@@ -283,7 +281,6 @@ export default function DocsPage() {
                   <li>Your plan will appear, broken down by week and day.</li>
                 </ol>
               </div>
-              {/* 2. Style diubah ke 'bg-purple-600/10' */}
               <div className="bg-purple-600/10 border border-purple-600/20 rounded-lg p-4 sm:p-5">
                 <h3 className="font-semibold text-base sm:text-lg mb-2 text-purple-400">
                   Step 2: Add More Subjects (Optional)
@@ -296,12 +293,10 @@ export default function DocsPage() {
                   <li>The new plan (e.g., "Week 2 - Java") will be automatically appended to the end of your current plan.</li>
                 </ol>
               </div>
-              {/* 3. Style diubah ke 'bg-purple-600/10' */}
               <div className="bg-purple-600/10 border border-purple-600/20 rounded-lg p-4 sm:p-5">
                 <h3 className="font-semibold text-base sm:text-lg mb-2 text-purple-400">
                   Step 3: Interact With Your Plan
                 </h3>
-                {/* 4. PENJELASAN BARU DITAMBAHKAN DI SINI */}
                 <ul className="list-disc list-inside text-xs sm:text-sm text-muted-foreground space-y-2">
                   <li>
                     <strong>Click any session title</strong> (e.g., "Python: 1. Introduction")
@@ -323,11 +318,9 @@ export default function DocsPage() {
               </div>
             </div>
           </motion.section>
-          {/* --- PERUBAHAN STYLE SELESAI --- */}
 
           <motion.section
             id="tech-stack"
-            // ... (Kode section 'tech-stack' tetap sama) ...
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -436,7 +429,7 @@ export default function DocsPage() {
                   True AI Integration (LLM)
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  **This is the highest priority.** The plan is to replace the
+                  This is the highest priority. The plan is to replace the
                   current rule-based generator (`/api/generate-plan`) with a
                   true LLM (like the Blackbox API). This would allow users to
                   make natural language requests (e.g., "Give me a 3-week plan
